@@ -3,10 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script defer src="script.js"></script>
+    <!-- tailwind cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- <script defer src="script.js"></script> -->
+
     <title>Rock Paper Scissors</title>
 </head>
-<body>
-    <h1>Rock Paper Scissors Game </h1>
+<body class="bg-slate-950 text-white min-h-screen font-sans py-10">
+    <header class="text-center">
+        <h1 class="text-3xl font-bold">Rock Paper Scissors</h1>
+        <p class=" text-slate-400 text-lg mb-8">First to 5 points wins!</p>
+    </header>
+
+    <main>
+        <!-- Scoreboard -->
+        <section class="max-w-md mx-auto bg-slate-800 p-6 rounded-xl text-center">
+            <h2 class="text-4xl font-bold">Score</h2>
+              <div class="grid grid-cols-2 gap-4 ">
+                  <p>Human: <span id="human-score" class="text-2xl font-bold">0</span></p>
+                  <p>Computer: <span id="computer-score" class="text-2xl font-bold">0</span></p>
+              </div>
+        </section>
+
+        <!-- Game choices -->
+        <section class="game-choices max-w-md mx-auto mt-8">
+            <h2 class="text-xl font-semibold text-center mb-4">Make Your Choice</h2>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <button class="p-4 rounded-xl bg-blue-600 hover:bg-blue-700 transition active:scale-95" data-choice="rock">Rock</button>
+                <button class="p-4 rounded-xl bg-blue-600 hover:bg-blue-700 transition active:scale-95" data-choice="paper">Paper</button>
+                <button class="p-4 rounded-xl bg-blue-600 hover:bg-blue-700 transition active:scale-95" data-choice="scissors">Scissors</button>
+            </div>
+        </section>
+
+        <!-- Round result -->
+        <section class="max-w-md bg-slate-800 mx-auto mt-8 p-4 rounded-xl text-center">
+            <h2 class="text-2xl font-semibold">Round Result</h2>
+            <p id="round-message" class="text-lg ">Choose rock, paper, or scissors to start!</p>
+        </section>
+
+        <!-- Final result -->
+        <section class="max-w-md mx-auto bg-slate-800 text-center p-4 mt-8 rounded-xl">
+            <h2 class="text-2xl font-semibold">Game Result</h2>
+            <p id="game-message" class="text-lg font-bold mt-2">The game is waiting to begin.</p>
+        </section>
+    </main>
 </body>
 </html>

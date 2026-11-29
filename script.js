@@ -53,16 +53,24 @@ console.log(playRound(humanSelection, computerSelection));
 }
 
 // Determine the overall winner
-if (humanScore > computerScore){
+if (humanScore > computerScore) {
     console.log(`You win the game ${humanScore} : ${computerScore}`)
 } else if (humanScore < computerScore){
     console.log(`Computer wins the game ${humanScore} : ${computerScore}`)
 }else {
     console.log(`It is a tie ${humanScore} : ${computerScore}`)
 }
-
 }
 
 playGame();
     
+// select the elements 
 
+const rock = document.querySelector(".rock-btn");
+const paper = document.querySelector(".paper-btn");
+const scissors = document.querySelector(".scissors-btn");
+
+console.log(rock)
+rock.addEventListener("click", ()=>{
+    console.log("rock is clicked!")
+})
