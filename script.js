@@ -1,76 +1,81 @@
-// Generate a random computer choice
+// 1. Generate computer choice
 function getComputerChoice() {
     const random = Math.floor(Math.random() * 3);
-    if (random === 0){
-       return "rock"
-    } else if (random === 1){
-        return "paper"
+
+    if (random === 0) {
+        return "rock";
+    } else if (random === 1) {
+        return "paper";
     } else {
         return "scissors";
     }
 }
-
-// console.log(getComputerChoice())
-
-// How human insert his choice
-function getHumanChoice() {
-    let userInput = prompt("Please Enter Your choice:");
-    return userInput;
-}
-// Get the human player's choice
-
-// Manage the entire game
-function playGame() {
-// Initialize player scores
 let humanScore = 0;
 let computerScore = 0;
+let gameOver = false; 
 
-// Handle one round
-function playRound (humanChoice, computerChoice) {
-humanChoice = humanChoice.toLowerCase();
-
-if(humanChoice === computerChoice) {
-    return `It is a Tie ${humanChoice} is the same as ${computerChoice}`;
-
-} else if((humanChoice === "rock" && computerChoice === "scissors") || (humanChoice === "paper" &&  computerChoice === "rock") || (humanChoice === "scissors" && computerChoice === "paper")) {
-    humanScore++;
-    return `You win! ${humanChoice} beats ${computerChoice}`
-
-} else if( (humanChoice === "rock" && computerChoice === "paper") || (humanChoice === "paper" &&  computerChoice === "scissors") || (humanChoice === "scissors" && computerChoice === "rock") ){
-    computerScore++;
-    return `You lose! ${computerChoice} beats ${humanChoice}`;
-} 
-else {
-    return `Invalid User Input`;
-}
-}
-
- // Play five rounds
-for (let i = 0; i < 5; i++) {
-   const humanSelection = getHumanChoice();
-   const computerSelection = getComputerChoice();
-console.log(playRound(humanSelection, computerSelection));
-}
-
-// Determine the overall winner
-if (humanScore > computerScore) {
-    console.log(`You win the game ${humanScore} : ${computerScore}`)
-} else if (humanScore < computerScore){
-    console.log(`Computer wins the game ${humanScore} : ${computerScore}`)
-}else {
-    console.log(`It is a tie ${humanScore} : ${computerScore}`)
-}
-}
-
-playGame();
+// 2. Determine winner
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        return `It is a Tie! ${humanChoice} is the same as ${computerChoice}`;
+    } 
     
-// select the elements 
+    else if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+        ){
+        humanScore++;
+        return `You win! ${humanChoice} beats ${computerChoice}`;
+    } else {
+        computerScore++;
+        return `You lose! ${computerChoice} beats ${humanChoice}`;
+    }
+}
 
-const rock = document.querySelector(".rock-btn");
-const paper = document.querySelector(".paper-btn");
-const scissors = document.querySelector(".scissors-btn");
+// 3. Select buttons
+const buttons = document.querySelectorAll("[data-choice]");
+const roundMessage = document.querySelector("#round-message");
+const humanResult = document.querySelector("#human-score")
+const computerResult = document.querySelector("#computer-score");
+const gameMessage = document.querySelector("#game-message");
+const resetButton = document.querySelector("#reset-button");
 
-console.log(rock)
-rock.addEventListener("click", ()=>{
-    console.log("rock is clicked!")
+
+// 4. Listen for button clicks
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (gameOver) {
+            return;
+        }
+        const humanChoice = button.dataset.choice;
+        const computerChoice = getComputerChoice();
+
+        // 5. Play one round
+        const result = playRound(humanChoice, computerChoice);
+        roundMessage.textContent = result;
+        humanResult.textContent = humanScore;
+        computerResult.textContent = computerScore;
+        if (humanScore === 5 || computerScore === 5) {
+          gameOver = true;
+
+           
+    if (humanScore === 5) {
+     gameMessage.textContent = "🎉 You won the game!";
+    } else {
+        gameMessage.textContent = "Computer won the game!";
+    }
+
+          }
+    });
+});
+// 5. reset the game when it ends
+resetButton.addEventListener("click", () => {
+    humanScore = 0;
+    computerScore = 0;
+    gameOver = false;
+    humanResult.textContent = humanScore;
+    computerResult.textContent = computerScore;
+    gameMessage.textContent = "";
+    roundMessage.textContent ="";
 })
