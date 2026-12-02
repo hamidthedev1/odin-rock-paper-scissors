@@ -40,7 +40,7 @@ const humanResult = document.querySelector("#human-score")
 const computerResult = document.querySelector("#computer-score");
 const gameMessage = document.querySelector("#game-message");
 const resetButton = document.querySelector("#reset-button");
-
+resetButton.disabled = true;
 
 // 4. Listen for button clicks
 buttons.forEach((button) => {
@@ -58,6 +58,7 @@ buttons.forEach((button) => {
         computerResult.textContent = computerScore;
         if (humanScore === 5 || computerScore === 5) {
           gameOver = true;
+          resetButton.disabled = false;
 
            
     if (humanScore === 5) {
@@ -74,6 +75,7 @@ resetButton.addEventListener("click", () => {
     humanScore = 0;
     computerScore = 0;
     gameOver = false;
+     resetButton.disabled = true;
     humanResult.textContent = humanScore;
     computerResult.textContent = computerScore;
     gameMessage.textContent = "";
